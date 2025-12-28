@@ -1,0 +1,42 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.navbar {
+    background-color: $color-bg-card;
+    border-bottom: 1px solid $color-border;
+    padding: $spacing-md;
+
+    &__container {
+        max-width: $breakpoint-widescreen;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    &__logo {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: $color-primary;
+        text-shadow: 0 0 10px rgba($color-primary, 0.3);
+
+        &:hover {
+            color: $color-primary-hover;
+        }
+    }
+
+    &__links {
+        display: flex;
+        gap: $spacing-md;
+    }
+
+    &__link {
+        color: $color-text-muted;
+        font-weight: 500;
+        transition: color 0.2s;
+
+        &:hover {
+            color: $color-text-main;
+        }
+    }
+}

@@ -1,0 +1,194 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.workspace {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 100px); // Adjust based on navbar
+    gap: $spacing-md;
+
+    @include desktop {
+        flex-direction: row;
+    }
+
+    &__left {
+        flex: 1;
+        min-height: 300px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__right {
+        flex: 2;
+        display: flex;
+        flex-direction: column;
+        gap: $spacing-md;
+        min-height: 500px;
+    }
+
+    &__panel {
+        @include glass;
+        background-color: $color-bg-card;
+        border-radius: $radius-lg;
+        padding: $spacing-lg;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+
+    &__editor {
+        flex: 1; // Takes up 50-60% of right column
+        background-color: $color-bg-editor;
+        border-radius: $radius-lg;
+        border: 1px solid $color-border;
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__results {
+        flex: 1; // Takes up remaining space
+        overflow: hidden;
+    }
+}
+
+.question-panel {
+    .panel-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: $spacing-md;
+
+        h2 {
+            font-size: 1.5rem;
+            color: $color-text-main;
+        }
+    }
+
+    .panel-content {
+        flex: 1;
+        overflow-y: auto;
+    }
+
+    .question-text {
+        font-size: 1.1rem;
+        line-height: 1.6;
+        margin-bottom: $spacing-lg;
+    }
+
+    .schema-viewer {
+        background: rgba(0, 0, 0, 0.2);
+        padding: $spacing-md;
+        border-radius: $radius-md;
+
+        h3 {
+            font-size: 0.9rem;
+            margin-bottom: $spacing-sm;
+            color: $color-text-muted;
+        }
+
+        .table-schema {
+            font-family: $font-mono;
+            font-size: 0.85rem;
+            margin-bottom: $spacing-xs;
+        }
+    }
+
+    .hint-box {
+        margin-top: $spacing-md;
+        padding: $spacing-md;
+        background-color: rgba($color-accent, 0.1);
+        border: 1px solid rgba($color-accent, 0.3);
+        border-radius: $radius-md;
+
+        strong {
+            display: block;
+            margin-bottom: $spacing-xs;
+            color: $color-accent;
+        }
+    }
+
+    .panel-actions {
+        margin-top: $spacing-md;
+        border-top: 1px solid $color-border;
+        padding-top: $spacing-md;
+    }
+}
+
+.toolbar {
+    padding: $spacing-sm $spacing-md;
+    border-bottom: 1px solid $color-border;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: $color-bg-card;
+    border-top-left-radius: $radius-lg;
+    border-top-right-radius: $radius-lg;
+
+    span {
+        color: $color-text-muted;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+}
+
+// Buttons
+.btn-primary {
+    background-color: $color-primary;
+    color: white;
+    padding: $spacing-sm $spacing-md;
+    border-radius: $radius-sm;
+    font-weight: 600;
+    transition: background 0.2s;
+
+    &:hover {
+        background-color: $color-primary-hover;
+    }
+
+    &:disabled {
+        background-color: $color-text-muted;
+        cursor: not-allowed;
+    }
+}
+
+.btn-secondary {
+    background-color: transparent;
+    border: 1px solid $color-primary;
+    color: $color-primary;
+    padding: $spacing-sm $spacing-md;
+    border-radius: $radius-sm;
+    font-weight: 600;
+    transition: all 0.2s;
+
+    &:hover {
+        background-color: rgba($color-primary, 0.1);
+    }
+
+    &:disabled {
+        border-color: $color-text-muted;
+        color: $color-text-muted;
+    }
+}
+
+.badge {
+    font-size: 0.8rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: $radius-sm;
+    text-transform: uppercase;
+    font-weight: bold;
+
+    &.easy {
+        background-color: rgba($color-success, 0.2);
+        color: $color-success;
+    }
+
+    &.medium {
+        background-color: rgba($color-primary, 0.2);
+        color: $color-primary;
+    }
+
+    &.hard {
+        background-color: rgba($color-error, 0.2);
+        color: $color-error;
+    }
+}

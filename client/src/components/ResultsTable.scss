@@ -1,0 +1,49 @@
+@use '../styles/variables' as *;
+
+.results-table-container {
+    overflow: auto;
+    height: 100%;
+    width: 100%;
+    background-color: $color-bg-card;
+    border-radius: $radius-md;
+    border: 1px solid $color-border;
+}
+
+.results-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+
+    th,
+    td {
+        padding: $spacing-sm $spacing-md;
+        text-align: left;
+        border-bottom: 1px solid $color-border;
+    }
+
+    th {
+        background-color: rgba($color-bg-dark, 0.5);
+        color: $color-primary;
+        position: sticky;
+        top: 0;
+    }
+
+    tr:hover {
+        background-color: rgba(255, 255, 255, 0.05);
+    }
+}
+
+.results-error {
+    color: $color-error;
+    padding: $spacing-md;
+    background-color: rgba($color-error, 0.1);
+    border-radius: $radius-md;
+    border: 1px solid rgba($color-error, 0.2);
+}
+
+.results-empty {
+    color: $color-text-muted;
+    padding: $spacing-md;
+    text-align: center;
+    font-style: italic;
+}

@@ -1,0 +1,96 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.home {
+    &__header {
+        text-align: center;
+        margin-bottom: $spacing-xl;
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: $spacing-sm;
+            color: $color-primary; // Removed gradient for simplicity
+        }
+
+        p {
+            color: $color-text-muted;
+            font-size: 1.1rem;
+        }
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: $spacing-lg;
+
+        @include tablet {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        @include desktop {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+}
+
+.assignment-card {
+    @include glass;
+    background-color: $color-bg-card;
+    padding: $spacing-lg;
+    border-radius: $radius-lg;
+    transition: transform 0.2s, border-color 0.2s;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+
+    &:hover {
+        transform: translateY(-5px);
+        border-color: $color-primary;
+    }
+
+    &__badge {
+        position: absolute;
+        top: $spacing-md;
+        right: $spacing-md;
+        font-size: 0.8rem;
+        padding: $spacing-xs $spacing-sm;
+        border-radius: $radius-sm;
+        text-transform: uppercase;
+        font-weight: bold;
+
+        &.easy {
+            background-color: rgba($color-success, 0.2);
+            color: $color-success;
+        }
+
+        &.medium {
+            background-color: rgba($color-primary, 0.2);
+            color: $color-primary;
+        }
+
+        &.hard {
+            background-color: rgba($color-error, 0.2);
+            color: $color-error;
+        }
+    }
+
+    &__title {
+        font-size: 1.25rem;
+        margin-bottom: $spacing-sm;
+        color: $color-text-main;
+    }
+
+    &__description {
+        color: $color-text-muted;
+        font-size: 0.9rem;
+        flex: 1;
+        margin-bottom: $spacing-lg;
+    }
+
+    &__footer {
+        color: $color-primary;
+        font-weight: 500;
+        font-size: 0.9rem;
+    }
+}
